@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖尿病風險預測系統</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🩺</span>
+                <span class="logo-text">糖尿病風險預測系統</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#assessment">風險評估</a></li>
+                <li><a href="#knowledge">衛教知識</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 首頁橫幅 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>了解您的糖尿病風險</h1>
+                <p>透過科學化的風險評估工具，及早發現潛在風險，守護您的健康。本評估工具參考芬蘭糖尿病風險評分（FINDRISC）及國際糖尿病聯盟（IDF）標準。</p>
+                <a href="#assessment" class="btn btn-primary">開始評估</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">5.37億</div>
+                    <div class="stat-label">全球糖尿病患者</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">患者未被診斷</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">可預防</div>
+                    <div class="stat-label">第二型糖尿病</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 風險評估表單 -->
+    <section id="assessment" class="assessment">
+        <div class="container">
+            <div class="section-header">
+                <h2>糖尿病風險評估</h2>
+                <p>請如實填寫以下資訊，以獲得準確的風險評估結果</p>
+            </div>
+
+            <form id="riskForm" class="risk-form">
+                <!-- 進度條 -->
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="progress-steps">
+                        <span class="step active" data-step="1">1</span>
+                        <span class="step" data-step="2">2</span>
+                        <span class="step" data-step="3">3</span>
+                    </div>
+                </div>
+
+                <!-- 第一步：基本資料 -->
+                <div class="form-step active" id="step1">
+                    <h3>基本資料</h3>
+
+                    <div class="form-group">
+                        <label for="age">年齡</label>
+                        <select id="age" name="age" required>
+                            <option value="">請選擇年齡範圍</option>
+                            <option value="0">25 歲以下</option>
+                            <option value="1">25 - 34 歲</option>
+                            <option value="2">35 - 44 歲</option>
+                            <option value="3">45 - 54 歲</option>
+                            <option value="4">55 - 64 歲</option>
+                            <option value="5">65 歲以上</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">性別</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="gender" value="male" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">👨</span>
+                                    <span>男性</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="gender" value="female" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">👩</span>
+                                    <span>女性</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="height">身高 (cm)</label>
+                            <input type="number" id="height" name="height" placeholder="例如：170" min="100" max="250" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">體重 (kg)</label>
+                            <input type="number" id="weight" name="weight" placeholder="例如：70" min="30" max="300" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <div class="bmi-display" id="bmiDisplay" style="display:none;">
+                        <span class="bmi-label">您的 BMI：</span>
+                        <span class="bmi-value" id="bmiValue"></span>
+                        <span class="bmi-category" id="bmiCategory"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waist">腰圍 (cm)</label>
+                        <input type="number" id="waist" name="waist" placeholder="男性標準 < 90cm，女性標準 < 80cm" min="40" max="200" step="0.1" required>
+                        <small class="form-hint">測量位置：肚臍上方約一指寬處</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="nextStep(1)">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 第二步：生活習慣 -->
+                <div class="form-step" id="step2">
+                    <h3>生活習慣</h3>
+
+                    <div class="form-group">
+                        <label>您是否每天至少進行 30 分鐘的體能活動？</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="exercise" value="1" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🏃</span>
+                                    <span>是</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="exercise" value="0" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🛋️</span>
+                                    <span>否</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>您多久吃一次蔬菜或水果？</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="diet" value="1" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🥗</span>
+                                    <span>每天都吃</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="diet" value="0" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🍔</span>
+                                    <span>不是每天都吃</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>您是否有吸菸習慣？</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="smoking" value="1" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🚬</span>
+                                    <span>是</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="smoking" value="0" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🚭</span>
+                                    <span>否</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>您的睡眠品質如何？</label>
+                        <select id="sleep" name="sleep" required>
+                            <option value="">請選擇</option>
+                            <option value="0">良好（每天 7-9 小時）</option>
+                            <option value="1">普通（每天 5-7 小時）</option>
+                            <option value="2">不佳（每天少於 5 小時或超過 9 小時）</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)">上一步</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 第三步：健康狀況 -->
+                <div class="form-step" id="step3">
+                    <h3>健康狀況與家族史</h3>
+
+                    <div class="form-group">
+                        <label>您是否曾被診斷出高血壓？</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="hypertension" value="1" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">💊</span>
+                                    <span>是</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="hypertension" value="0" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">✅</span>
+                                    <span>否</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>您是否曾被檢測出血糖偏高？</label>
+                        <small class="form-hint">（例如：健康檢查、妊娠期間等）</small>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="highGlucose" value="1" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">🩸</span>
+                                    <span>是</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="highGlucose" value="0" required>
+                                <span class="radio-content">
+                                    <span class="radio-icon">✅</span>
+                                    <span>否</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>您的家族中是否有人罹患糖尿病？</label>
+                        <select id="familyHistory" name="familyHistory" required>
+                            <option value="">請選擇</option>
+                            <option value="0">否</option>
+                            <option value="1">有，祖父母、阿姨、叔叔或表（堂）兄弟姊妹</option>
+                            <option value="2">有，父母、兄弟姊妹或子女</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>您是否經常感到以下症狀？（可複選）</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="symptoms" value="thirst">
+                                <span class="checkbox-content">
+                                    <span class="checkbox-icon">💧</span>
+                                    <span>經常口渴</span>
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="symptoms" value="urination">
+                                <span class="checkbox-content">
+                                    <span class="checkbox-icon">🚻</span>
+                                    <span>頻繁排尿</span>
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="symptoms" value="fatigue">
+                                <span class="checkbox-content">
+                                    <span class="checkbox-icon">😴</span>
+                                    <span>容易疲勞</span>
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="symptoms" value="blurry">
+                                <span class="checkbox-content">
+                                    <span class="checkbox-icon">👁️</span>
+                                    <span>視力模糊</span>
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="symptoms" value="healing">
+                                <span class="checkbox-content">
+                                    <span class="checkbox-icon">🩹</span>
+                                    <span>傷口癒合慢</span>
+                                </span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="symptoms" value="none">
+                                <span class="checkbox-content">
+                                    <span class="checkbox-icon">😊</span>
+                                    <span>以上皆無</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(3)">上一步</button>
+                        <button type="submit" class="btn btn-primary btn-submit">查看評估結果</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 結果區域 -->
+    <section id="result" class="result-section" style="display:none;">
+        <div class="container">
+            <div class="result-card">
+                <h2>您的糖尿病風險評估結果</h2>
+
+                <div class="result-gauge">
+                    <div class="gauge-container">
+                        <svg viewBox="0 0 200 120" class="gauge-svg">
+                            <defs>
+                                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#4CAF50" />
+                                    <stop offset="33%" style="stop-color:#FFC107" />
+                                    <stop offset="66%" style="stop-color:#FF9800" />
+                                    <stop offset="100%" style="stop-color:#F44336" />
+                                </linearGradient>
+                            </defs>
+                            <!-- 背景弧 -->
+                            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e0e0e0" stroke-width="12" stroke-linecap="round"/>
+                            <!-- 彩色弧 -->
+                            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGradient)" stroke-width="12" stroke-linecap="round"/>
+                            <!-- 指針 -->
+                            <line id="gaugeNeedle" x1="100" y1="100" x2="100" y2="30" stroke="#333" stroke-width="3" stroke-linecap="round" transform="rotate(-90, 100, 100)"/>
+                            <circle cx="100" cy="100" r="6" fill="#333"/>
+                        </svg>
+                        <div class="gauge-score" id="gaugeScore">0</div>
+                        <div class="gauge-max">/ 26 分</div>
+                    </div>
+                </div>
+
+                <div class="result-level" id="resultLevel">
+                    <span class="level-badge" id="levelBadge">低風險</span>
+                    <p class="level-description" id="levelDescription"></p>
+                </div>
+
+                <div class="result-breakdown" id="resultBreakdown">
+                    <h3>風險因子分析</h3>
+                    <div class="breakdown-items" id="breakdownItems"></div>
+                </div>
+
+                <div class="result-recommendations" id="resultRecommendations">
+                    <h3>個人化建議</h3>
+                    <div class="recommendations-list" id="recommendationsList"></div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-secondary" onclick="resetForm()">重新評估</button>
+                    <button class="btn btn-primary" onclick="printResult()">列印報告</button>
+                </div>
+
+                <div class="result-disclaimer">
+                    <p>⚠️ 免責聲明：本評估工具僅供參考，不構成醫療診斷。如有任何健康疑慮，請諮詢專業醫療人員。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 衛教知識 -->
+    <section id="knowledge" class="knowledge">
+        <div class="container">
+            <div class="section-header">
+                <h2>糖尿病衛教知識</h2>
+                <p>了解更多關於糖尿病的知識，幫助您做出更好的健康決策</p>
+            </div>
+
+            <div class="knowledge-grid">
+                <div class="knowledge-card">
+                    <div class="card-icon">📖</div>
+                    <h3>什麼是糖尿病？</h3>
+                    <p>糖尿病是一種慢性代謝疾病，當身體無法產生足夠的胰島素，或無法有效利用胰島素時，就會導致血糖升高。長期高血糖會損害心臟、血管、眼睛、腎臟和神經。</p>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="card-icon">🔬</div>
+                    <h3>糖尿病類型</h3>
+                    <p><strong>第一型：</strong>自體免疫疾病，身體無法產生胰島素。<br>
+                    <strong>第二型：</strong>最常見的類型，身體無法有效利用胰島素，與生活方式密切相關。<br>
+                    <strong>妊娠型：</strong>懷孕期間出現的高血糖。</p>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>危險因子</h3>
+                    <ul>
+                        <li>超重或肥胖（BMI ≥ 24）</li>
+                        <li>缺乏體能活動</li>
+                        <li>家族糖尿病病史</li>
+                        <li>高血壓或高血脂</li>
+                        <li>年齡 45 歲以上</li>
+                        <li>妊娠糖尿病史</li>
+                    </ul>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>預防方法</h3>
+                    <ul>
+                        <li>維持健康體重</li>
+                        <li>規律運動（每週至少 150 分鐘）</li>
+                        <li>均衡飲食，多吃蔬果全穀</li>
+                        <li>避免吸菸和過量飲酒</li>
+                        <li>定期健康檢查</li>
+                        <li>充足睡眠和壓力管理</li>
+                    </ul>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="card-icon">🍎</div>
+                    <h3>飲食建議</h3>
+                    <ul>
+                        <li>選擇低升糖指數（GI）食物</li>
+                        <li>增加膳食纖維攝取</li>
+                        <li>控制碳水化合物份量</li>
+                        <li>減少精製糖和加工食品</li>
+                        <li>規律定時用餐</li>
+                        <li>注意食物份量控制</li>
+                    </ul>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="card-icon">🏥</div>
+                    <h3>何時就醫？</h3>
+                    <p>如果您有以下情況，建議盡速就醫：</p>
+                    <ul>
+                        <li>持續口渴和頻尿</li>
+                        <li>不明原因體重減輕</li>
+                        <li>傷口不易癒合</li>
+                        <li>視力突然改變</li>
+                        <li>手腳麻木或刺痛</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>🩺 糖尿病風險預測系統</h3>
+                    <p>本系統參考芬蘭糖尿病風險評分（FINDRISC）及國際糖尿病聯盟（IDF）的評估標準設計，旨在提供一般性的風險評估參考。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>相關資源</h4>
+                    <ul>
+                        <li><a href="https://www.idf.org/" target="_blank" rel="noopener">國際糖尿病聯盟 (IDF)</a></li>
+                        <li><a href="https://www.hpa.gov.tw/" target="_blank" rel="noopener">衛生福利部國民健康署</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 糖尿病風險預測系統 — 僅供參考，不構成醫療建議</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
